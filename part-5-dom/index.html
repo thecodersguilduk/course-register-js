@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="register">
+    <header>
+      <h1>Course Register</h1>
+      <p id="summary" class="summary" aria-live="polite">Loading the register…</p>
+    </header>
+  
+    <section class="controls" aria-label="Filter the register">
+      <div class="filters" role="group" aria-label="Filter by cohort">
+        <button type="button" class="filter" data-cohort="All" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-cohort="Otter" aria-pressed="false">Otter</button>
+        <button type="button" class="filter" data-cohort="Badger" aria-pressed="false">Badger</button>
+        <button type="button" class="filter" data-cohort="Hare" aria-pressed="false">Hare</button>
+      </div>
+  
+      <div class="search">
+        <label for="search">Search by name</label>
+        <input type="search" id="search" placeholder="e.g. Asha" autocomplete="off" />
+      </div>
+    </section>
+  
+    <table>
+      <caption>Attendance for all learners (fictional data)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Cohort</th>
+          <th scope="col">Sessions attended</th>
+          <th scope="col">Attendance</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody id="register-body">
+        <!-- Your JavaScript adds a row here for each learner -->
+      </tbody>
+    </table>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
