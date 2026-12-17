@@ -13,6 +13,12 @@ Across five tasks you'll build one small app, a course register, starting with v
 
 Each task's full brief is in the Session Tasks tab of your dashboard.
 
+Some sessions also have short **in-session tasks** that you do live during the session. They live in an `in-session-tasks` folder inside that session's part:
+
+| Folder | Session |
+|---|---|
+| [`part-3-loops-arrays-objects/in-session-tasks`](part-3-loops-arrays-objects/in-session-tasks) | Loops, Arrays and Objects (slide deck 06) |
+
 ## Getting started
 
 **Option 1: fork this repo (recommended)**
