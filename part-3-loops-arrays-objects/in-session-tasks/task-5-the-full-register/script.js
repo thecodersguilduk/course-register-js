@@ -1,48 +1,70 @@
 // ============================================================
-// Loops, Arrays and Objects – in-session Task 5: The full register
+// Loops, Arrays and Objects – in-session Task 5: The full register – SOLUTION
 // ============================================================
-// Open the console to see your output: your browser's developer tools (F12),
-// or the Console button at the bottom left of CodePen.
+// One possible answer. There are other good ways to do it.
 // All names below are fictional.
 
-// 1. An array of five learner objects
-// Two are done for you. Add three more, with a mix of present, absent and late.
+// 1. Five learner objects
 const register = [
   { name: 'Sam', present: true, minutesLate: 0 },
   { name: 'Priya', present: false, minutesLate: 0 },
-  // TODO: three more learners
+  { name: 'Jo', present: true, minutesLate: 5 },
+  { name: 'Alex', present: true, minutesLate: 0 },
+  { name: 'Mohammed', present: true, minutesLate: 12 },
 ];
 
-// 2. Print each name with "here" or "absent"
-// TODO
+// 2. Name with here or absent
+for (const row of register) {
+  const status = row.present ? 'here' : 'absent';
+  console.log(`${row.name}: ${status}`);
+}
 
-
-// 3. Return how many are here
+// 3. How many are here
 function countPresent(register) {
-  // TODO
+  let count = 0;
+  for (const row of register) {
+    if (row.present) {
+      count = count + 1;
+    }
+  }
+  return count;
 }
 
-// 4. Return the attendance rate as a rounded percentage
+// 4. Attendance rate, rounded
 function attendanceRate(register) {
-  // TODO: you can call countPresent in here
+  if (register.length === 0) return 0; // guard: avoids 0 / 0
+  return Math.round((countPresent(register) / register.length) * 100);
 }
 
-console.log(`${countPresent(register)} here`);
-console.log(`${attendanceRate(register)}% attendance`);
+console.log(`${countPresent(register)} here`);       // 4 here
+console.log(`${attendanceRate(register)}% attendance`); // 80% attendance
 
+// 5. Who was late
+for (const row of register) {
+  if (row.minutesLate > 0) {
+    console.log(`${row.name} was ${row.minutesLate} minutes late`);
+  }
+}
 
-// 5. Print the names of everyone who was late
-// TODO
-
-
-// Stretch: a session object with a markPresent(name) method
+// Stretch: markPresent method
 const session = {
   title: 'Loops, Arrays and Objects',
   register: register,
   markPresent(name) {
-    // TODO: find the learner with this name and set present to true
+    const learner = this.register.find((row) => row.name === name);
+    if (learner) {
+      learner.present = true;
+    } else {
+      console.log(`${name} isn't on the register`);
+    }
   },
 };
 
-// session.markPresent('Priya');
-// console.log(attendanceRate(session.register));
+session.markPresent('Priya');
+console.log(`${attendanceRate(session.register)}% attendance`); // 100% attendance
+
+// Stretch: countPresent with filter
+function countPresentFiltered(register) {
+  return register.filter((row) => row.present).length;
+}
+console.log(countPresentFiltered(register)); // 5

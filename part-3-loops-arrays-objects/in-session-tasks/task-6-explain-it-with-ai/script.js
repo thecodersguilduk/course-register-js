@@ -1,11 +1,8 @@
 // ============================================================
-// Loops, Arrays and Objects – in-session Task 6: Explain it with AI
+// Loops, Arrays and Objects – in-session Task 6: Explain it with AI – SOLUTION
 // ============================================================
-// Open the console to see your output: your browser's developer tools (F12),
-// or the Console button at the bottom left of CodePen.
+// One possible answer. There are other good ways to do it.
 // All names below are fictional.
-
-// Don't run this yet. Write down what you think it prints first.
 
 const register = [
   { name: 'Sam', present: true },
@@ -13,18 +10,32 @@ const register = [
   { name: 'Jo', present: true },
 ];
 
+// Original: prints 67 (2 of 3 present = 66.67%, rounded)
 const here = register.reduce(
   (count, row) =>
     row.present ? count + 1 : count,
   0
 );
-
 const rate = here / register.length;
-console.log(Math.round(rate * 100));
+console.log(Math.round(rate * 100)); // 67
 
-// My prediction:
-// The AI's prediction:
-// What it actually printed:
+// Same logic as a for...of loop
+let hereLoop = 0;
+for (const row of register) {
+  if (row.present) hereLoop = hereLoop + 1;
+}
+console.log(Math.round((hereLoop / register.length) * 100)); // 67
 
-// Step 4: change the register to an empty array, [], and run it again.
-// What prints, and how would you fix it?
+// Edge case: an empty register gives 0 / 0, which is NaN
+const empty = [];
+const emptyHere = empty.reduce((count, row) => (row.present ? count + 1 : count), 0);
+console.log(Math.round((emptyHere / empty.length) * 100)); // NaN
+
+// One fix: guard against an empty array before dividing
+function rateOf(list) {
+  if (list.length === 0) return 0;
+  const count = list.filter((row) => row.present).length;
+  return Math.round((count / list.length) * 100);
+}
+console.log(rateOf(register)); // 67
+console.log(rateOf(empty));     // 0

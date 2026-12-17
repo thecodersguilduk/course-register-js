@@ -1,30 +1,37 @@
 // ============================================================
-// Loops, Arrays and Objects – in-session Task 1: Times tables
+// Loops, Arrays and Objects – in-session Task 1: Times tables – SOLUTION
 // ============================================================
-// Open the console to see your output: your browser's developer tools (F12),
-// or the Console button at the bottom left of CodePen.
+// One possible answer. There are other good ways to do it.
 // All names below are fictional.
 
-// 1. Print the 7 times table: 7 x 1 = 7 up to 7 x 12 = 84
-// A for loop has three parts: where to start; when to keep going; how to step
-// TODO: write your loop here
-
-
-// 2. Wrap your loop in a function so it works for any number
-function timesTable(n) {
-  // TODO: move your loop in here and use n instead of 7
+// 1. The 7 times table
+for (let i = 1; i <= 12; i++) {
+  console.log(`7 x ${i} = ${7 * i}`);
 }
 
-// 3. Call it for 3 and for 9
-// TODO
+// 2. As a function
+function timesTable(n) {
+  for (let i = 1; i <= 12; i++) {
+    console.log(`${n} x ${i} = ${n * i}`);
+  }
+}
 
+// 3. Call it for 3 and 9
+timesTable(3);
+timesTable(9);
 
-// 4. Count down from 10 to 1 with a while loop, then print "Session starts!"
+// 4. Countdown with a while loop
 let count = 10;
+while (count > 0) {
+  console.log(count);
+  count = count - 1;
+}
+console.log('Session starts!');
 
-// TODO: write your while loop here.
-// Remember: something inside the loop must change, or it never stops.
-
-
-// Stretch: a loop inside a loop prints every table from 1 to 12.
-// Use continue to skip the 10 times table.
+// Stretch: every table from 1 to 12, skipping 10
+for (let n = 1; n <= 12; n++) {
+  if (n === 10) continue;
+  for (let i = 1; i <= 12; i++) {
+    console.log(`${n} x ${i} = ${n * i}`);
+  }
+}

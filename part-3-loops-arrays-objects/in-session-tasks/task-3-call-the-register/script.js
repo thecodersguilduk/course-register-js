@@ -1,31 +1,40 @@
 // ============================================================
-// Loops, Arrays and Objects – in-session Task 3: Call the register
+// Loops, Arrays and Objects – in-session Task 3: Call the register – SOLUTION
 // ============================================================
-// Open the console to see your output: your browser's developer tools (F12),
-// or the Console button at the bottom left of CodePen.
+// One possible answer. There are other good ways to do it.
 // All names below are fictional.
-
-// Carry on with your register from Task 2, or use this one.
 const register = ['Sam', 'Priya', 'Jo', 'Alex', 'Mohammed'];
 
-// 1. Print "Here, Sam?" for each name with a for...of loop
-// TODO
+// 1. for...of
+for (const name of register) {
+  console.log(`Here, ${name}?`);
+}
 
+// 2. Counter loop with numbers
+for (let i = 0; i < register.length; i++) {
+  console.log(`${i + 1}. ${register[i]}`);
+}
 
-// 2. Number them with a counter loop: 1. Sam, 2. Priya...
-// TODO
-
-
-// 3. Print only the names that start with a letter you choose
+// 3. Names starting with a chosen letter
 const letter = 'J';
-// TODO
+for (const name of register) {
+  if (name[0] === letter) {
+    console.log(name);
+  }
+}
+// Jo
 
+// 4. Backwards: start at the last index and count down
+for (let i = register.length - 1; i >= 0; i--) {
+  console.log(register[i]);
+}
 
-// 4. Print the register backwards
-// TODO
-
-
-// Stretch: count names longer than four letters, without filter
+// Stretch: count names longer than four letters
 let longNames = 0;
-// TODO
+for (const name of register) {
+  if (name.length > 4) {
+    longNames = longNames + 1;
+  }
+}
 console.log(`${longNames} names are longer than four letters`);
+// 2 (Priya and Mohammed)

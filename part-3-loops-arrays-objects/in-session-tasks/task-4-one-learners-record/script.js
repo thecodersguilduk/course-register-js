@@ -1,32 +1,37 @@
 // ============================================================
-// Loops, Arrays and Objects – in-session Task 4: One learner's record
+// Loops, Arrays and Objects – in-session Task 4: One learner's record – SOLUTION
 // ============================================================
-// Open the console to see your output: your browser's developer tools (F12),
-// or the Console button at the bottom left of CodePen.
+// One possible answer. There are other good ways to do it.
 // All names below are fictional.
 
-// 1. Create an object for one learner
+// 1. One learner
 const learner = {
   name: 'Sam',
-  // TODO: employer, present, minutesLate, languages (an array)
+  employer: 'Acme Ltd',
+  present: false,
+  minutesLate: 0,
+  languages: ['JavaScript', 'SQL'],
 };
 
-// 2. Print a sentence that uses at least three properties
-// TODO
+// 2. A sentence with three properties
+console.log(
+  `${learner.name} works at ${learner.employer} and uses ${learner.languages.length} languages.`
+);
 
+// 3. They've walked in
+learner.present = true;
+learner.minutesLate = 7;
 
-// 3. They've just walked in: set present to true and minutesLate to 7
-// TODO
-
-
-// 4. Add a new property, email, then print the whole object
-// TODO
+// 4. Add email and print it all
+learner.email = 'sam@example.com';
 console.log(learner);
 
+// Stretch: each language
+for (const language of learner.languages) {
+  console.log(language);
+}
 
-// Stretch: loop through learner.languages and print each one
-// TODO
-
-
-// Stretch: use for...in to print every key and value
-// TODO
+// Stretch: every key and value
+for (const key in learner) {
+  console.log(`${key}: ${learner[key]}`);
+}

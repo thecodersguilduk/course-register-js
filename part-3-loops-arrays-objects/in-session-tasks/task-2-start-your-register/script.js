@@ -1,29 +1,36 @@
 // ============================================================
-// Loops, Arrays and Objects – in-session Task 2: Start your register
+// Loops, Arrays and Objects – in-session Task 2: Start your register – SOLUTION
 // ============================================================
-// Open the console to see your output: your browser's developer tools (F12),
-// or the Console button at the bottom left of CodePen.
+// One possible answer. There are other good ways to do it.
 // All names below are fictional.
 
-// 1. Create an array called register with five first names (made up is fine)
-const register = [/* TODO: five names, in quotes, separated by commas */];
+// 1. Five names
+const register = ['Sam', 'Priya', 'Jo', 'Alex', 'Mohammed'];
 
-// 2. Print the first name, the last name and how many are on the register
-// TODO
+// 2. First, last and how many
+console.log(`First: ${register[0]}`);
+console.log(`Last: ${register[register.length - 1]}`);
+console.log(`On the register: ${register.length}`);
 
+// 3. A late arrival
+register.push('Chloe');
 
-// 3. A late arrival turns up: add them to the end
-// TODO
+// 4. Someone has left: remove by position (Jo, index 2)
+register.splice(2, 1);
 
-
-// 4. Someone has left the course: remove them by position
-// TODO
-
-
-// 5. Print the whole array to check it
+// 5. Check it
 console.log(register);
+// [ 'Sam', 'Priya', 'Alex', 'Mohammed', 'Chloe' ]
 
+// Stretch: only add a name if it isn't already there
+function addName(name) {
+  if (register.includes(name)) {
+    console.log(`${name} is already on the register`);
+  } else {
+    register.push(name);
+  }
+}
 
-// Stretch: only add a name if it isn't already on the register.
-// const newName = 'Sam';
-// TODO
+addName('Sam');   // Sam is already on the register
+addName('Ravi');  // added
+console.log(register);
