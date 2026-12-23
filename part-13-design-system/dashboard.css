@@ -1,0 +1,299 @@
+/* Course Register Dashboard – styles (a copy of Part 8's dashboard.css)
+   Task 4: replace every hard-coded colour and size you can with a token from ../build/tokens.css.
+
+   .dashboard                    wraps the whole page
+   .dashboard-header             the page header (h1 and a short summary)
+   .stats  > .stat-card          a row of stat cards; inside a card use
+             .stat-label, .stat-value and .stat-hint
+   .panels > .panel              side-by-side boxes; .panel h2 for the title
+   .cohort-list                  a <ul> of cohorts inside a panel
+   .controls                     wraps the filters and the search box
+   .filters > .filter            filter buttons – set aria-pressed="true" on the selected one
+   .search                       wraps a <label> and <input type="search">
+   .register                     the learner <table>
+   .status-badge                 a status label, plus ONE of:
+             .status-on-track, .status-at-risk, .status-needs-support, .status-on-a-break
+   .add-learner                  the form for adding a learner (React Part 2)
+   .message, .message.error      loading and error messages (React Part 2)
+*/
+
+:root {
+  --ink: #1f2933;
+  --muted: #52606d;
+  --line: #d9e2ec;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --accent: #2f5bea;
+  --on-track: #1e7b4c;
+  --at-risk: #9a5b00;
+  --needs-support: #b3261e;
+  --on-break: #52606d;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.dashboard h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.9rem;
+}
+
+.dashboard-header {
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Stat cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stat-value {
+  margin: 0.25rem 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.stat-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Panels */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.panel {
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.cohort-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cohort-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cohort-list li:last-child {
+  border-bottom: 0;
+}
+
+/* Filters and search */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.search input {
+  min-width: 240px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+/* The register table */
+.register {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.register caption {
+  padding: 0.5rem 0;
+  color: var(--muted);
+  text-align: left;
+  caption-side: bottom;
+  font-size: 0.85rem;
+}
+
+.register th,
+.register td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.register th {
+  background: #eef2f7;
+  font-size: 0.9rem;
+}
+
+.register button {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-on-track {
+  background: var(--on-track);
+}
+
+.status-at-risk {
+  background: var(--at-risk);
+}
+
+.status-needs-support {
+  background: var(--needs-support);
+}
+
+.status-on-a-break {
+  background: var(--on-break);
+}
+
+/* Add a learner form (React Part 2) */
+.add-learner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.add-learner label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.add-learner input,
+.add-learner select {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.add-learner button {
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--needs-support);
+}
+
+/* Loading and error messages (React Part 2) */
+.message {
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background: #eef2ff;
+}
+
+.message.error {
+  background: #fdecea;
+  color: var(--needs-support);
+}

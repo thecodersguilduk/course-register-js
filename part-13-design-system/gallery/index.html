@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Course Register design system</title>
+    <!-- Run npm run tokens first, so build/tokens.css exists -->
+    <link rel="stylesheet" href="../build/tokens.css" />
+    <link rel="stylesheet" href="../dashboard.css" />
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <h1>Course Register design system</h1>
+        <p>Every component the dashboard uses, with when to use it and when not to.</p>
+      </header>
+
+      <section class="gallery-section" aria-labelledby="colours">
+        <h2 id="colours">Colour tokens</h2>
+        <p>Read from <code>build/tokens.css</code>. Components should only use the semantic ones (text, surface, border, action, status, focus).</p>
+        <ul class="swatches" id="swatches"></ul>
+      </section>
+
+      <section class="gallery-section" aria-labelledby="status-badge">
+        <h2 id="status-badge">Status badge</h2>
+        <div class="example">
+          <span class="status-badge status-on-track">On track</span>
+          <span class="status-badge status-at-risk">At risk</span>
+          <span class="status-badge status-needs-support">Needs support</span>
+          <span class="status-badge status-on-a-break">On a break</span>
+        </div>
+        <h3>Use it to</h3>
+        <ul>
+          <li>Show a learner's attendance status, next to their name or in the register table.</li>
+        </ul>
+        <h3>Don't use it</h3>
+        <ul>
+          <li>As a button. It isn't clickable, so it mustn't look like it is.</li>
+          <li>On its own to carry meaning. The words matter: colour alone fails people who can't tell the colours apart.</li>
+        </ul>
+        <h3>In React</h3>
+        <pre><code>&lt;StatusBadge status="At risk" /&gt;</code></pre>
+      </section>
+
+      <section class="gallery-section" aria-labelledby="stat-card">
+        <h2 id="stat-card">Stat card</h2>
+        <div class="stats">
+          <article class="stat-card">
+            <p class="stat-label">Average attendance</p>
+            <p class="stat-value">86%</p>
+            <p class="stat-hint">Across 15 learners</p>
+          </article>
+        </div>
+        <h3>Use it to</h3>
+        <ul>
+          <li>Show one headline number, with a label that says what it is and an optional hint.</li>
+        </ul>
+        <h3>Don't use it</h3>
+        <ul>
+          <li>For a list or a table of numbers. Use the register table instead.</li>
+        </ul>
+        <h3>In React</h3>
+        <pre><code>&lt;StatCard label="Average attendance" value="86%" hint="Across 15 learners" /&gt;</code></pre>
+      </section>
+
+      <!-- Take-home: document the rest of the components in the same way.
+           Each one needs a live example, "Use it to", "Don't use it" and the React usage.
+
+           1. Filter button (.filter, with aria-pressed="true" on the selected one)
+           2. Primary button (the "Add learner" button in .add-learner)
+           3. Message (.message and .message.error)
+           4. Anything else the dashboard uses that isn't here yet
+      -->
+    </main>
+
+    <script>
+      // Lists the colour tokens. Browsers block this on file:// pages, so run npx serve . from part-13-design-system.
+      try {
+        const names = [...document.styleSheets]
+          .flatMap((sheet) => [...sheet.cssRules])
+          .filter((rule) => rule.selectorText === ":root")
+          .flatMap((rule) => [...rule.style])
+          .filter((name) => name.startsWith("--color-"));
+        const root = getComputedStyle(document.documentElement);
+        document.getElementById("swatches").innerHTML = [...new Set(names)]
+          .map((name) => `<li><span class="swatch" style="background: var(${name})"></span><code>${name}</code><span>${root.getPropertyValue(name).trim()}</span></li>`)
+          .join("");
+      } catch {
+        document.getElementById("swatches").innerHTML = "<li>Run <code>npx serve .</code> to see the swatches.</li>";
+      }
+    </script>
+  </body>
+</html>

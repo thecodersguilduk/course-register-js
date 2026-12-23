@@ -1,0 +1,16 @@
+/* Stretch: a dark theme. It only remaps semantic tokens, so every component follows.
+   Check the new pairs with the same contrast maths before you ship it. */
+[data-theme="dark"] {
+  --color-text-default: #f5f7fa;
+  --color-text-muted: #b8c2cc;
+  --color-text-error: #ffb4ab;
+  --color-surface-page: #12181f;
+  --color-surface-card: #1f2933;
+  --color-surface-header: #2a3540;
+  --color-surface-info: #1d2a4d;
+  --color-surface-error: #4a1d1a;
+  --color-border-default: #3e4c59;
+  --color-action-primary: #8fa8ff;
+  --color-action-on-primary: #12181f;
+  --color-focus: #8fa8ff;
+}

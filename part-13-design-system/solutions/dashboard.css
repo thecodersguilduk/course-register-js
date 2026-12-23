@@ -1,0 +1,296 @@
+/* Course Register Dashboard – styles, built on the design tokens
+   Every colour, space, radius and type size comes from build/tokens.css (npm run tokens).
+   What's left as raw values is layout: column widths and the page width.
+
+   .dashboard                    wraps the whole page
+   .dashboard-header             the page header (h1 and a short summary)
+   .stats  > .stat-card          a row of stat cards; inside a card use
+             .stat-label, .stat-value and .stat-hint
+   .panels > .panel              side-by-side boxes; .panel h2 for the title
+   .cohort-list                  a <ul> of cohorts inside a panel
+   .controls                     wraps the filters and the search box
+   .filters > .filter            filter buttons – set aria-pressed="true" on the selected one
+   .search                       wraps a <label> and <input type="search">
+   .register                     the learner <table>
+   .status-badge                 a status label, plus ONE of:
+             .status-on-track, .status-at-risk, .status-needs-support, .status-on-a-break
+   .add-learner                  the form for adding a learner (React Part 2)
+   .message, .message.error      loading and error messages (React Part 2)
+*/
+
+:root {
+  font-family: var(--font-family-base);
+  color: var(--color-text-default);
+  background: var(--color-surface-page);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* One focus style for every interactive element. Change it here and everything follows. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-xl) var(--space-3xl);
+}
+
+.dashboard h1 {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--font-size-xl);
+}
+
+.dashboard-header {
+  margin-bottom: var(--space-xl);
+}
+
+.dashboard-header p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Stat cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.stat-card {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface-card);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.stat-value {
+  margin: var(--space-2xs) 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.stat-hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Panels */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.panel {
+  padding: var(--space-lg);
+  background: var(--color-surface-card);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.panel h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--font-size-lg);
+}
+
+.cohort-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cohort-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+}
+
+.cohort-list li:last-child {
+  border-bottom: 0;
+}
+
+/* Filters and search */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.filter {
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-card);
+  color: var(--color-text-default);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  font-size: var(--font-size-sm);
+}
+
+.search input {
+  min-width: 240px;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  font: inherit;
+}
+
+/* The register table */
+.register {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface-card);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.register caption {
+  padding: var(--space-xs) 0;
+  color: var(--color-text-muted);
+  text-align: left;
+  caption-side: bottom;
+  font-size: var(--font-size-sm);
+}
+
+.register th,
+.register td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+  text-align: left;
+}
+
+.register th {
+  background: var(--color-surface-header);
+  font-size: var(--font-size-sm);
+}
+
+.register button {
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--border-width-default) solid var(--color-action-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-card);
+  color: var(--color-action-primary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  color: var(--color-status-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.status-on-track {
+  background: var(--color-status-on-track);
+}
+
+.status-at-risk {
+  background: var(--color-status-at-risk);
+}
+
+.status-needs-support {
+  background: var(--color-status-needs-support);
+}
+
+.status-on-a-break {
+  background: var(--color-status-on-a-break);
+}
+
+/* Add a learner form (React Part 2) */
+.add-learner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-sm);
+  align-items: end;
+}
+
+.add-learner label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  font-size: var(--font-size-sm);
+}
+
+.add-learner input,
+.add-learner select {
+  padding: var(--space-xs);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  font: inherit;
+}
+
+.add-learner button {
+  padding: var(--space-xs) var(--space-md);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-text-error);
+}
+
+/* Loading and error messages (React Part 2) */
+.message {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-info);
+}
+
+.message.error {
+  background: var(--color-surface-error);
+  color: var(--color-text-error);
+}

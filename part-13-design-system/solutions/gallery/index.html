@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Course Register design system</title>
+    <!-- Run npm run tokens first, so build/tokens.css exists -->
+    <link rel="stylesheet" href="../build/tokens.css" />
+    <link rel="stylesheet" href="../dashboard.css" />
+    <link rel="stylesheet" href="gallery.css" />
+    <link rel="stylesheet" href="theme-dark.css" />
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <h1>Course Register design system</h1>
+        <p>Every component the dashboard uses, with when to use it and when not to.</p>
+      </header>
+
+      <section class="gallery-section" aria-labelledby="colours">
+        <h2 id="colours">Colour tokens</h2>
+        <p>Read from <code>build/tokens.css</code>. Components should only use the semantic ones (text, surface, border, action, status, focus).</p>
+        <ul class="swatches" id="swatches"></ul>
+      </section>
+
+      <section class="gallery-section" aria-labelledby="status-badge">
+        <h2 id="status-badge">Status badge</h2>
+        <div class="example">
+          <span class="status-badge status-on-track">On track</span>
+          <span class="status-badge status-at-risk">At risk</span>
+          <span class="status-badge status-needs-support">Needs support</span>
+          <span class="status-badge status-on-a-break">On a break</span>
+        </div>
+        <h3>Use it to</h3>
+        <ul>
+          <li>Show a learner's attendance status, next to their name or in the register table.</li>
+        </ul>
+        <h3>Don't use it</h3>
+        <ul>
+          <li>As a button. It isn't clickable, so it mustn't look like it is.</li>
+          <li>On its own to carry meaning. The words matter: colour alone fails people who can't tell the colours apart.</li>
+        </ul>
+        <h3>In React</h3>
+        <pre><code>&lt;StatusBadge status="At risk" /&gt;</code></pre>
+      </section>
+
+      <section class="gallery-section" aria-labelledby="stat-card">
+        <h2 id="stat-card">Stat card</h2>
+        <div class="stats">
+          <article class="stat-card">
+            <p class="stat-label">Average attendance</p>
+            <p class="stat-value">86%</p>
+            <p class="stat-hint">Across 15 learners</p>
+          </article>
+        </div>
+        <h3>Use it to</h3>
+        <ul>
+          <li>Show one headline number, with a label that says what it is and an optional hint.</li>
+        </ul>
+        <h3>Don't use it</h3>
+        <ul>
+          <li>For a list or a table of numbers. Use the register table instead.</li>
+        </ul>
+        <h3>In React</h3>
+        <pre><code>&lt;StatCard label="Average attendance" value="86%" hint="Across 15 learners" /&gt;</code></pre>
+      </section>
+
+      <section class="gallery-section" aria-labelledby="filter-button">
+        <h2 id="filter-button">Filter button</h2>
+        <div class="filters" role="group" aria-label="Filter by cohort">
+          <button class="filter" type="button" aria-pressed="true">All</button>
+          <button class="filter" type="button" aria-pressed="false">Otter</button>
+          <button class="filter" type="button" aria-pressed="false">Badger</button>
+        </div>
+        <h3>Use it to</h3>
+        <ul>
+          <li>Narrow a list down to one group. Only one filter in a group is pressed at a time.</li>
+          <li>Set <code>aria-pressed</code> to <code>"true"</code> on the selected one, so screen readers announce it as pressed.</li>
+        </ul>
+        <h3>Don't use it</h3>
+        <ul>
+          <li>For actions that change data, like saving or deleting. Use a primary button.</li>
+          <li>For more than about six options. Use a select instead.</li>
+        </ul>
+        <h3>In React</h3>
+        <pre><code>&lt;CohortFilters selected={selectedCohort} onSelect={setSelectedCohort} /&gt;</code></pre>
+      </section>
+
+      <section class="gallery-section" aria-labelledby="primary-button">
+        <h2 id="primary-button">Primary button</h2>
+        <form class="add-learner example-narrow" onsubmit="return false">
+          <button type="submit">Add learner</button>
+        </form>
+        <h3>Use it to</h3>
+        <ul>
+          <li>Do the main thing on the page or in a form. One per form.</li>
+        </ul>
+        <h3>Don't use it</h3>
+        <ul>
+          <li>For every button. If everything is primary, nothing is.</li>
+          <li>As a link to another page. Use an <code>&lt;a&gt;</code>.</li>
+        </ul>
+        <h3>In React</h3>
+        <pre><code>&lt;button type="submit"&gt;Add learner&lt;/button&gt;</code></pre>
+      </section>
+
+      <section class="gallery-section" aria-labelledby="message">
+        <h2 id="message">Message</h2>
+        <p class="message" role="status">Loading learners…</p>
+        <p class="message error" role="alert">Couldn't load learners. Check the API is running and try again.</p>
+        <h3>Use it to</h3>
+        <ul>
+          <li>Tell people what's happening while data loads, and what went wrong if it fails.</li>
+          <li>Use <code>role="status"</code> for loading and <code>role="alert"</code> for errors, so screen readers announce them.</li>
+        </ul>
+        <h3>Don't use it</h3>
+        <ul>
+          <li>For a form field error. Put that next to the field, with <code>.form-error</code>.</li>
+          <li>To say "Something went wrong" and stop. Say what happened and what to do next.</li>
+        </ul>
+        <h3>In React</h3>
+        <pre><code>{error &amp;&amp; &lt;p className="message error" role="alert"&gt;{error}&lt;/p&gt;}</code></pre>
+      </section>
+
+      <section class="gallery-section" aria-labelledby="theme">
+        <h2 id="theme">Stretch: dark theme</h2>
+        <p>Because components only use semantic tokens, a theme just remaps them. Nothing in <code>dashboard.css</code> changes.</p>
+        <button class="filter" type="button" aria-pressed="false" id="theme-toggle">Dark theme</button>
+      </section>
+    </main>
+
+    <script>
+      // Lists the colour tokens. Browsers block this on file:// pages, so run npx serve . from part-13-design-system.
+      try {
+        const names = [...document.styleSheets]
+          .flatMap((sheet) => [...sheet.cssRules])
+          .filter((rule) => rule.selectorText === ":root")
+          .flatMap((rule) => [...rule.style])
+          .filter((name) => name.startsWith("--color-"));
+        const root = getComputedStyle(document.documentElement);
+        document.getElementById("swatches").innerHTML = [...new Set(names)]
+          .map((name) => `<li><span class="swatch" style="background: var(${name})"></span><code>${name}</code><span>${root.getPropertyValue(name).trim()}</span></li>`)
+          .join("");
+      } catch {
+        document.getElementById("swatches").innerHTML = "<li>Run <code>npx serve .</code> to see the swatches.</li>";
+      }
+
+      const toggle = document.getElementById("theme-toggle");
+      toggle.addEventListener("click", () => {
+        const dark = toggle.getAttribute("aria-pressed") !== "true";
+        toggle.setAttribute("aria-pressed", String(dark));
+        document.documentElement.dataset.theme = dark ? "dark" : "";
+      });
+    </script>
+  </body>
+</html>
