@@ -1,7 +1,7 @@
 # Course Register – JavaScript session tasks
 
 Starter code for The Coders Guild's Software Development JavaScript sessions.
-You'll build one app, a course register, step by step: from variables in Part 1, to an interactive page in Part 5, to a React dashboard in Part 8. In Part 9 you step back and design it with analysis artefacts.
+You'll build one app, a course register, step by step: from variables in Part 1, to an interactive page in Part 5, to a React dashboard in Part 8. In Part 9 you step back and design it with analysis artefacts, and in Part 10 you build its database.
 
 | Folder | Session |
 |---|---|
@@ -14,6 +14,7 @@ You'll build one app, a course register, step by step: from variables in Part 1,
 | [`part-7-async-js`](part-7-async-js) | Self-study before React Part 2: asynchronous JavaScript and `fetch` |
 | [`part-8-react-dashboard`](part-8-react-dashboard) | React Part 1 and React Part 2 |
 | [`part-9-designing-artefacts`](part-9-designing-artefacts) | Designing and Using Artefacts: design the Course Register |
+| [`part-10-databases`](part-10-databases) | Database Fundamentals: build and query the Course Register database |
 
 Each task's full brief is in the Session Tasks tab of your dashboard.
 
