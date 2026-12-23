@@ -1,0 +1,18 @@
+{
+  "name": "course-register-api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "A REST API for the Course Register database (Part 11)",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "reset-db": "node reset-db.js",
+    "check": "node check.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
