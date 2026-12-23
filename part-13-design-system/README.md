@@ -38,17 +38,18 @@ npm test
    - How would you add a new component? Who decides?
 4. Be ready to share one thing you'd steal for your own team.
 
-## Task 2: Break down the dashboard (pairs, 12 minutes)
+## Task 2: Break down the learner card (pairs, 12 minutes)
 
-Open your React dashboard from Part 8 (or the screenshot on the slide).
+Start with the learner card on the slide, then do the same for your React dashboard from Part 8.
 
-1. List the **atoms** you can see: the smallest pieces, like a label, an input or a badge.
-2. Group them into **molecules** and name each one, for example "search field = label + input".
-3. Name the **organisms**: the self-contained sections, like the stat row or the register table.
-4. For one organism, write down what data it needs passed in (its props).
-5. Which of these already exist as React components in your code? Which are copied and pasted instead?
+1. List the **atoms** you can see: the smallest pieces, like a label, a chip or a button.
+2. Group them into **molecules** and name each one, for example "attendance = text + progress bar".
+3. Name the **organism** and write down what data it needs passed in (its props).
+4. Which tokens does it rely on: colour, spacing, radius, type?
+5. What **states** does it need? An at-risk learner, one on a break, the card while it loads.
+6. Now look at your dashboard. Which parts already exist as React components? Which are copied and pasted instead?
 
-## Task 3: Audit the CSS (15 minutes)
+## Task 3: Audit the CSS (10 minutes)
 
 ```bash
 npm run audit
