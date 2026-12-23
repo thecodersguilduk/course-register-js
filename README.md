@@ -1,7 +1,7 @@
 # Course Register – JavaScript session tasks
 
 Starter code for The Coders Guild's Software Development JavaScript sessions.
-You'll build one app, a course register, step by step: from variables in Part 1, to an interactive page in Part 5, to a React dashboard in Part 8. In Part 9 you step back and design it with analysis artefacts, and in Part 10 you build its database.
+You'll build one app, a course register, step by step: from variables in Part 1, to an interactive page in Part 5, to a React dashboard in Part 8. In Part 9 you step back and design it with analysis artefacts, in Part 10 you build its database, and in Part 11 you put an API in front of it.
 
 | Folder | Session |
 |---|---|
@@ -15,6 +15,7 @@ You'll build one app, a course register, step by step: from variables in Part 1,
 | [`part-8-react-dashboard`](part-8-react-dashboard) | React Part 1 and React Part 2 |
 | [`part-9-designing-artefacts`](part-9-designing-artefacts) | Designing and Using Artefacts: design the Course Register |
 | [`part-10-databases`](part-10-databases) | Database Fundamentals: build and query the Course Register database |
+| [`part-11-apis`](part-11-apis) | Creating and Consuming APIs: build a REST API for the Course Register |
 
 Each task's full brief is in the Session Tasks tab of your dashboard.
 
@@ -34,7 +35,7 @@ Some sessions also have short **in-session tasks** that you do live during the s
 4. Commit as you go, with clear messages. Push to your fork when you're done.
 5. For Part 5, you can switch on GitHub Pages for your fork so the finished page has a live link.
 6. Part 7 uses `fetch`, so it needs a local server: use VS Code's Live Server extension, or run `npx serve .` from the root of the repo.
-7. Part 8 is a React app built with Vite. Its README explains how to set it up.
+7. Part 8 is a React app built with Vite, and Part 11 is a Node.js API. Their READMEs explain how to set them up.
 
 **Option 2: CodePen**
 

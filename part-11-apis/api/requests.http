@@ -1,0 +1,41 @@
+# Course Register API requests
+# Open this file in VS Code with the REST Client extension and click "Send Request" above each one.
+# Or copy them into Postman, Bruno or Thunder Client.
+
+@base = http://localhost:3000
+
+### Is the API up?
+GET {{base}}/health
+
+### Every cohort
+GET {{base}}/api/cohorts
+
+### Every learner
+GET {{base}}/api/learners
+
+### One learner (Task 5.1)
+GET {{base}}/api/learners/13
+
+### A learner who doesn't exist – expect 404
+GET {{base}}/api/learners/9999
+
+### Add a learner (Task 5.2) – expect 201
+POST {{base}}/api/learners
+Content-Type: application/json
+
+{ "name": "Rosa Diaz", "cohort": "Badger" }
+
+### Missing name – expect 400
+POST {{base}}/api/learners
+Content-Type: application/json
+
+{ "cohort": "Badger" }
+
+### Update a learner (Task 5.3) – change the id to the one you just created
+PATCH {{base}}/api/learners/16
+Content-Type: application/json
+
+{ "onBreak": true }
+
+### Delete a learner (Task 5.4) – expect 204
+DELETE {{base}}/api/learners/16
