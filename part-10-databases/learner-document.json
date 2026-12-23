@@ -1,0 +1,14 @@
+{
+  "_id": 2,
+  "name": "Ben Okafor",
+  "onBreak": false,
+  "cohort": {
+    "name": "Otter",
+    "coach": "Sam Rivers"
+  },
+  "attendance": [
+    { "session": 1, "date": "2026-04-06", "present": true },
+    { "session": 2, "date": "2026-04-27", "present": true },
+    { "session": 3, "date": "2026-05-18", "present": true }
+  ]
+}
