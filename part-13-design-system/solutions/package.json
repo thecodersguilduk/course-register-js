@@ -8,6 +8,6 @@
     "tokens": "node scripts/build-tokens.js",
     "audit": "node scripts/audit-css.js",
     "contrast": "node scripts/check-contrast.js",
-    "test": "node --test test/"
+    "test": "node --test \"test/*.test.js\""
   }
 }
