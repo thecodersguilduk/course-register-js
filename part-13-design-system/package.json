@@ -1,0 +1,13 @@
+{
+  "name": "course-register-design-system",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Design tokens, a component gallery and checks for the Course Register (Part 13)",
+  "scripts": {
+    "tokens": "node scripts/build-tokens.js",
+    "audit": "node scripts/audit-css.js",
+    "contrast": "node scripts/check-contrast.js",
+    "test": "node --test test/"
+  }
+}

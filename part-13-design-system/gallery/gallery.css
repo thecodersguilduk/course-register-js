@@ -1,0 +1,56 @@
+/* Styles for the gallery page itself, not for the components */
+.gallery-section {
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-xl);
+  background: var(--color-surface-card);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.gallery-section h2 {
+  margin-top: 0;
+}
+
+.gallery-section h3 {
+  margin-bottom: var(--space-2xs);
+  font-size: var(--font-size-md);
+}
+
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.swatches li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-sm);
+}
+
+.swatch {
+  width: 2rem;
+  height: 2rem;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+}
+
+pre {
+  padding: var(--space-sm);
+  overflow-x: auto;
+  background: var(--color-surface-page);
+  border-radius: var(--radius-md);
+}
+
+.example-narrow {
+  max-width: 12rem;
+}
