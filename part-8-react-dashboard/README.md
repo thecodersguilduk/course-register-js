@@ -5,7 +5,7 @@ Across **React Part 1** and **React Part 2** you'll rebuild your Course Register
 - React Part 1: components, props, JSX and lists. By the end of the session you'll have a dashboard built from static data.
 - React Part 2: state, events, controlled forms and `useEffect`. By the end the dashboard is interactive and loads its data like a real app.
 
-You'll use everything from [Part 6: Modern JavaScript](../part-6-modern-js) and [Part 7: Asynchronous JavaScript](../part-7-async-js), so do those first.
+Do [Part 6: Modern JavaScript](../part-6-modern-js) before React Part 1, and [Part 7: Asynchronous JavaScript](../part-7-async-js) before React Part 2.
 
 ## What's in this folder
 

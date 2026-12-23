@@ -10,8 +10,8 @@ You'll build one app, a course register, step by step: from variables in Part 1,
 | [`part-3-loops-arrays-objects`](part-3-loops-arrays-objects) | Loops, Arrays and Objects |
 | [`part-4-pseudocode`](part-4-pseudocode) | Pseudocode and Comments |
 | [`part-5-dom`](part-5-dom) | Introduction to the DOM |
-| [`part-6-modern-js`](part-6-modern-js) | Self-study before React: modern JavaScript |
-| [`part-7-async-js`](part-7-async-js) | Self-study before React: asynchronous JavaScript and `fetch` |
+| [`part-6-modern-js`](part-6-modern-js) | Self-study before React Part 1: modern JavaScript |
+| [`part-7-async-js`](part-7-async-js) | Self-study before React Part 2: asynchronous JavaScript and `fetch` |
 | [`part-8-react-dashboard`](part-8-react-dashboard) | React Part 1 and React Part 2 |
 
 Each task's full brief is in the Session Tasks tab of your dashboard.
