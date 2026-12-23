@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Otter",
+    "coach": "Sam Rivers",
+    "startDate": "2026-04-06",
+    "sessionsRun": 20,
+    "nextSession": "2027-05-14"
+  },
+  {
+    "name": "Badger",
+    "coach": "Priya Nair",
+    "startDate": "2026-06-01",
+    "sessionsRun": 16,
+    "nextSession": "2027-05-19"
+  },
+  {
+    "name": "Hare",
+    "coach": "Tom Fletcher",
+    "startDate": "2026-08-03",
+    "sessionsRun": 12,
+    "nextSession": "2027-05-21"
+  }
+]

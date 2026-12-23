@@ -1,7 +1,7 @@
 # Course Register – JavaScript session tasks
 
 Starter code for The Coders Guild's Software Development JavaScript sessions.
-Across five tasks you'll build one small app, a course register, starting with variables and finishing with an interactive page.
+You'll build one app, a course register, step by step: from variables in Part 1, to an interactive page in Part 5, to a React dashboard in Part 8.
 
 | Folder | Session |
 |---|---|
@@ -10,6 +10,9 @@ Across five tasks you'll build one small app, a course register, starting with v
 | [`part-3-loops-arrays-objects`](part-3-loops-arrays-objects) | Loops, Arrays and Objects |
 | [`part-4-pseudocode`](part-4-pseudocode) | Pseudocode and Comments |
 | [`part-5-dom`](part-5-dom) | Introduction to the DOM |
+| [`part-6-modern-js`](part-6-modern-js) | Self-study before React: modern JavaScript |
+| [`part-7-async-js`](part-7-async-js) | Self-study before React: asynchronous JavaScript and `fetch` |
+| [`part-8-react-dashboard`](part-8-react-dashboard) | React Part 1 and React Part 2 |
 
 Each task's full brief is in the Session Tasks tab of your dashboard.
 
@@ -25,13 +28,15 @@ Some sessions also have short **in-session tasks** that you do live during the s
 
 1. Click **Fork** at the top of this page to get your own copy.
 2. Clone your fork, open the folder for the part you're working on and open `index.html` in your browser.
-3. Parts 1–4 run in the console. Open your browser's developer tools (F12, or Cmd+Option+J on a Mac) to see your output.
+3. Parts 1–4 and 6 run in the console. Open your browser's developer tools (F12, or Cmd+Option+J on a Mac) to see your output.
 4. Commit as you go, with clear messages. Push to your fork when you're done.
 5. For Part 5, you can switch on GitHub Pages for your fork so the finished page has a live link.
+6. Part 7 uses `fetch`, so it needs a local server: use VS Code's Live Server extension, or run `npx serve .` from the root of the repo.
+7. Part 8 is a React app built with Vite. Its README explains how to set it up.
 
 **Option 2: CodePen**
 
-Create a new pen and copy each file into the matching panel. Copy what's inside `<body>` (without the `<script>` tag) into the HTML panel, `style.css` into the CSS panel and `script.js` into the JS panel. Use CodePen's **Console** button to see your output.
+Works for Parts 1–7. Create a new pen and copy each file into the matching panel. Copy what's inside `<body>` (without the `<script>` tag) into the HTML panel, `style.css` into the CSS panel and `script.js` into the JS panel. Use CodePen's **Console** button to see your output. For Part 7, switch `DATA_URL` to the CodePen line at the top of `script.js`.
 
 ## Submitting
 
