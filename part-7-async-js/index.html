@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Register – Part 7: Asynchronous JavaScript</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="register">
+    <header>
+      <h1>Course Register – Part 7: Asynchronous JavaScript</h1>
+      <p>Tasks 1 to 4 run in the console. Tasks 5 and 6 show the register on this page.</p>
+    </header>
+
+    <p id="status" class="status" aria-live="polite">Nothing loaded yet.</p>
+    <button type="button" id="retry" class="retry" hidden>Try again</button>
+
+    <section aria-labelledby="cohorts-heading">
+      <h2 id="cohorts-heading">Cohorts</h2>
+      <div id="cohorts" class="cohorts">
+        <!-- Task 6 adds a card here for each cohort -->
+      </div>
+    </section>
+
+    <section aria-labelledby="learners-heading">
+      <h2 id="learners-heading">Learners</h2>
+      <ul id="learners" class="learners">
+        <!-- Task 5 adds a list item here for each learner -->
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
