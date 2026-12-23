@@ -1,0 +1,22 @@
+# A scheduled job: the weekly Course Register summary.
+# Copy this file to .github/workflows/weekly-report.yml at the ROOT of your fork.
+# It runs every Monday at 08:00 UTC, and you can also run it by hand from the Actions tab.
+name: Weekly report
+
+on:
+  schedule:
+    - cron: "0 8 * * 1" # minute hour day-of-month month day-of-week
+  workflow_dispatch: # adds a "Run workflow" button
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: part-12-automation/register-tools
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: npm run report # writes the report to the run's summary page
