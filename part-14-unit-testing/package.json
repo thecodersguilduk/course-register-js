@@ -1,0 +1,26 @@
+{
+  "name": "course-register-unit-testing",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Unit tests and component tests for the Course Register (Part 14)",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "by-hand": "node by-hand/checks.js"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
+    "vitest": "^5.1.2"
+  }
+}

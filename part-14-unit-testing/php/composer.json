@@ -1,0 +1,17 @@
+{
+  "name": "thecodersguild/course-register-php",
+  "description": "The Course Register rules in PHP, with PHPUnit tests (Part 14)",
+  "type": "project",
+  "require": {
+    "php": ">=8.3"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^12.5 || ^13.0"
+  },
+  "autoload": {
+    "psr-4": { "CourseRegister\\": "src/" }
+  },
+  "scripts": {
+    "test": "phpunit"
+  }
+}

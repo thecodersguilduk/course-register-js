@@ -1,7 +1,7 @@
 # Course Register – JavaScript session tasks
 
 Starter code for The Coders Guild's Software Development JavaScript sessions.
-You'll build one app, a course register, step by step: from variables in Part 1, to an interactive page in Part 5, to a React dashboard in Part 8. In Part 9 you step back and design it with analysis artefacts, in Part 10 you build its database, in Part 11 you put an API in front of it, in Part 12 you automate the checks and reports around it, and in Part 13 you turn its styles into a design system.
+You'll build one app, a course register, step by step: from variables in Part 1, to an interactive page in Part 5, to a React dashboard in Part 8. In Part 9 you step back and design it with analysis artefacts, in Part 10 you build its database, in Part 11 you put an API in front of it, in Part 12 you automate the checks and reports around it, in Part 13 you turn its styles into a design system, and in Part 14 you unit test it.
 
 | Folder | Session |
 |---|---|
@@ -18,6 +18,7 @@ You'll build one app, a course register, step by step: from variables in Part 1,
 | [`part-11-apis`](part-11-apis) | Creating and Consuming APIs: build a REST API for the Course Register |
 | [`part-12-automation`](part-12-automation) | Automation: linting, tests, CI, scheduled jobs and AI-assisted coding |
 | [`part-13-design-system`](part-13-design-system) | Design Systems: design tokens, accessible components and a living style guide |
+| [`part-14-unit-testing`](part-14-unit-testing) | Unit Testing in JS and PHP: hand-rolled tests, Vitest, mocks, component tests and PHPUnit |
 
 Each task's full brief is in the Session Tasks tab of your dashboard.
 
@@ -37,7 +38,7 @@ Some sessions also have short **in-session tasks** that you do live during the s
 4. Commit as you go, with clear messages. Push to your fork when you're done.
 5. For Part 5, you can switch on GitHub Pages for your fork so the finished page has a live link.
 6. Part 7 uses `fetch`, so it needs a local server: use VS Code's Live Server extension, or run `npx serve .` from the root of the repo.
-7. Part 8 is a React app built with Vite, Part 11 is a Node.js API, and Parts 12 and 13 are Node.js toolkits. Their READMEs explain how to set them up.
+7. Part 8 is a React app built with Vite, Part 11 is a Node.js API, and Parts 12 to 14 are Node.js toolkits (Part 14 also has a PHP version). Their READMEs explain how to set them up.
 
 **Option 2: CodePen**
 
