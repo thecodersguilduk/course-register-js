@@ -1,0 +1,12 @@
+# Take-home stretch: Dependabot opens pull requests when register-tools' dependencies have updates.
+# Save as .github/dependabot.yml at the root of your fork. Your CI workflow then tests every update.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /part-12-automation/register-tools
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

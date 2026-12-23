@@ -1,0 +1,6 @@
+#!/bin/sh
+# Take-home stretch: a Git pre-commit hook that stops a commit if the checks fail.
+# Save as .git/hooks/pre-commit in your fork and make it executable: chmod +x .git/hooks/pre-commit
+# (Husky does the same job and can be committed to the repo, so the whole team gets the hook.)
+cd part-12-automation/register-tools || exit 1
+npm run check
